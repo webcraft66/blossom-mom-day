@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Eternal Blossom - Happy Mother's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lavender: #E6E6FA;
+            --lavender-dark: #D8BFD8;
+            --peach: #FFDAB9;
+            --peach-dark: #FFCBA4;
+            --mint: #98FB98;
+            --mint-dark: #90EE90;
+            --soft-pink: #FFB6C1;
+            --cream: #FFF8DC;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--peach) 50%, var(--mint) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Floating Heart Particles */
+        .heart-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatHeart 10s ease-in-out infinite;
+            color: var(--soft-pink);
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Center Animated Flower */
+        .flower-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .flower {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            transform: scale(0);
+            animation: bloom 1.5s ease-out forwards;
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        .flower::before {
+            content: '🌸';
+            font-size: 150px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+        }
+
+        /* Flower Center Message */
+        .flower-center {
+            position: absolute;
+            text-align: center;
+            z-index: 20;
+            animation: fadeInMessage 1s ease 1.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInMessage {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .flower-center h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #8B4513;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            white-space: nowrap;
+        }
+
+        .flower-center p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            color: #8B4513;
+            margin-top: 5px;
+        }
+
+        /* Petal Cards Container */
+        .petal-cards {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin-top: 20px;
+        }
+
+        .petal-card {
+            position: absolute;
+            width: 140px;
+            padding: 20px 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,248,220,0.9));
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,182,193,0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+
+        .petal-card::before {
+            content: '✿';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--soft-pink);
+        }
+
+        .petal-card h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+            color: #8B4513;
+            margin-bottom: 5px;
+        }
+
+        .petal-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        /* Petal Card Positions */
+        .petal-card:nth-child(1) {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            animation: fadeInUp 0.8s ease 2s forwards;
+        }
+
+        .petal-card:nth-child(2) {
+            top: 20%;
+            right: 0;
+            animation: fadeInRight 0.8s ease 2.3s forwards;
+        }
+
+        .petal-card:nth-child(3) {
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%) translateX(30px);
+            animation: fadeInRight 0.8s ease 2.6s forwards;
+        }
+
+        .petal-card:nth-child(4) {
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%) translateX(-30px);
+            animation: fadeInLeft 0.8s ease 2.9s forwards;
+        }
+
+        .petal-card:nth-child(5) {
+            top: 20%;
+            left: 0;
+            animation: fadeInLeft 0.8s ease 3.2s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        /* Hover Effect for Cards */
+        .petal-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255,182,193,0.4);
+            cursor: pointer;
+        }
+
+        .petal-card:nth-child(1):hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .petal-card:nth-child(2):hover,
+        .petal-card:nth-child(3):hover,
+        .petal-card:nth-child(4):hover,
+        .petal-card:nth-child(5):hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Title */
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #8B4513;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            text-align: center;
+            animation: fadeInTitle 1s ease 1s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInTitle {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Decorative Elements */
+        .decorations {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .deco {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .flower-container {
+                width: 200px;
+                height: 200px;
+            }
+
+            .flower::before {
+                font-size: 100px;
+            }
+
+            .flower-center h2 {
+                font-size: 1.3rem;
+            }
+
+            .flower-center p {
+                font-size: 1rem;
+            }
+
+            .petal-cards {
+                width: 320px;
+                height: 320px;
+            }
+
+            .petal-card {
+                width: 100px;
+                padding: 12px 8px;
+            }
+
+            .petal-card h3 {
+                font-size: 1rem;
+            }
+
+            .petal-card .icon {
+                font-size: 1.3rem;
+            }
+
+            .petal-card:nth-child(1) {
+                top: -10px;
+            }
+
+            .petal-card:nth-child(2) {
+                top: 15%;
+                right: -10px;
+            }
+
+            .petal-card:nth-child(3) {
+                top: 55%;
+                right: 0;
+            }
+
+            .petal-card:nth-child(4) {
+                top: 55%;
+                left: 0;
+            }
+
+            .petal-card:nth-child(5) {
+                top: 15%;
+                left: -10px;
+            }
+
+            .petal-card::before {
+                font-size: 1.2rem;
+                top: -10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .petal-cards {
+                width: 280px;
+                height: 280px;
+            }
+
+            .petal-card {
+                width: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Heart Particles -->
+    <div class="heart-particles" id="heartParticles"></div>
+
+    <!-- Decorative Elements -->
+    <div class="decorations" id="decorations"></div>
+
+    <div class="container">
+        <!-- Main Title -->
+        <h1 class="main-title">The Eternal Blossom</h1>
+
+        <!-- Flower with Message -->
+        <div class="flower-container">
+            <div class="flower"></div>
+            <div class="flower-center">
+                <h2>Happy Mother's Day, Mom!</h2>
+                <p>With all my love ❤️</p>
+            </div>
+        </div>
+
+        <!-- Petal Cards -->
+        <div class="petal-cards">
+            <div class="petal-card">
+                <div class="icon">💪</div>
+                <h3>Your Strength</h3>
+            </div>
+            <div class="petal-card">
+                <div class="icon">❤️</div>
+                <h3>Your Love</h3>
+            </div>
+            <div class="petal-card">
+                <div class="icon">🌟</div>
+                <h3>My Best Friend</h3>
+            </div>
+            <div class="petal-card">
+                <div class="icon">✨</div>
+                <h3>Your Wisdom</h3>
+            </div>
+            <div class="petal-card">
+                <div class="icon">🦋</div>
+                <h3>My Inspiration</h3>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating heart particles
+        function createHearts() {
+            const container = document.getElementById('heartParticles');
+            const heartSymbols = ['💕', '💗', '❤️', '💖', '💘'];
+            const numberOfHearts = 25;
+
+            for (let i = 0; i < numberOfHearts; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+                    heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.color = ['#FFB6C1', '#FF69B4', '#FF1493', '#DB7093'][Math.floor(Math.random() * 4)];
+                    container.appendChild(heart);
+
+                    // Remove and recreate after animation
+                    setTimeout(() => {
+                        heart.remove();
+                        createHearts();
+                    }, 13000);
+                }, i * 400);
+            }
+        }
+
+        // Create decorative elements
+        function createDecorations() {
+            const container = document.getElementById('decorations');
+            const symbols = ['🌸', '🌺', '🌷', '🌹', '🩷', '💐'];
+            const positions = [
+                { top: '10%', left: '5%' },
+                { top: '15%', right: '8%' },
+                { bottom: '20%', left: '10%' },
+                { bottom: '15%', right: '5%' },
+                { top: '40%', left: '3%' },
+                { top: '35%', right: '3%' },
+                { bottom: '40%', left: '5%' },
+                { bottom: '35%', right: '8%' }
+            ];
+
+            positions.forEach((pos, index) => {
+                const deco = document.createElement('div');
+                deco.className = 'deco';
+                deco.innerHTML = symbols[index % symbols.length];
+                Object.assign(deco.style, pos);
+                container.appendChild(deco);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createHearts();
+            createDecorations();
+        });
+    </script>
+</body>
+</html>
